@@ -1,0 +1,19 @@
+version: '3.8'
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: etf_rag
+      POSTGRES_USER: etf
+      POSTGRES_PASSWORD: etf_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U etf -d etf_rag"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  pgdata:
