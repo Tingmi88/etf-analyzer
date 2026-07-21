@@ -41,7 +41,10 @@ def chunk_prospectus(ticker: str, pdf_path: str) -> None:
     with pdfplumber.open(pdf_path) as pdf:
         pages = []
         for i, page in enumerate(pdf.pages, start=1):
-            text = page.extract_text() or ""
+            # x_tolerance=2: Vanguard/iShares PDFs encode word gaps as kerning
+            # without space glyphs; default tolerance 3 misses them and
+            # produces "wordgluedtogether" text.
+            text = page.extract_text(x_tolerance=2) or ""
             text = text.strip()
             if not text:
                 continue
