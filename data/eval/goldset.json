@@ -1,0 +1,142 @@
+[
+  {
+    "id": "q001",
+    "question": "What is the annual expense ratio for VOO?",
+    "ticker": "VOO",
+    "route": "unstructured",
+    "expected_keywords": ["0.03", "expense", "VOO"]
+  },
+  {
+    "id": "q002",
+    "question": "What index does VOO track?",
+    "ticker": "VOO",
+    "route": "unstructured",
+    "expected_keywords": ["S&P 500", "VOO"]
+  },
+  {
+    "id": "q003",
+    "question": "What are the principal risks of investing in VOO?",
+    "ticker": "VOO",
+    "route": "unstructured",
+    "expected_keywords": ["risk", "VOO"]
+  },
+  {
+    "id": "q004",
+    "question": "What is the minimum investment or purchase requirement for VOO?",
+    "ticker": "VOO",
+    "route": "unstructured",
+    "expected_keywords": ["purchase", "minimum", "VOO"]
+  },
+  {
+    "id": "q005",
+    "question": "What is the annual expense ratio for QQQ?",
+    "ticker": "QQQ",
+    "route": "unstructured",
+    "expected_keywords": ["0.18", "expense"]
+  },
+  {
+    "id": "q006",
+    "question": "What index does QQQ track?",
+    "ticker": "QQQ",
+    "route": "unstructured",
+    "expected_keywords": ["NASDAQ-100", "QQQ"]
+  },
+  {
+    "id": "q007",
+    "question": "What is QQQ's fund structure?",
+    "ticker": "QQQ",
+    "route": "unstructured",
+    "expected_keywords": ["trust", "QQQ"]
+  },
+  {
+    "id": "q008",
+    "question": "What types of securities does AGG invest in?",
+    "ticker": "AGG",
+    "route": "unstructured",
+    "expected_keywords": ["bond", "investment-grade", "AGG"]
+  },
+  {
+    "id": "q009",
+    "question": "What index does AGG track?",
+    "ticker": "AGG",
+    "route": "unstructured",
+    "expected_keywords": ["Bloomberg", "Aggregate", "AGG"]
+  },
+  {
+    "id": "q010",
+    "question": "What is AGG's expense ratio?",
+    "ticker": "AGG",
+    "route": "unstructured",
+    "expected_keywords": ["0.03", "expense"]
+  },
+  {
+    "id": "q011",
+    "question": "What is JEPI's investment strategy?",
+    "ticker": "JEPI",
+    "route": "unstructured",
+    "expected_keywords": ["premium income", "JEPI"]
+  },
+  {
+    "id": "q012",
+    "question": "Is JEPI actively managed?",
+    "ticker": "JEPI",
+    "route": "unstructured",
+    "expected_keywords": ["active", "JEPI"]
+  },
+  {
+    "id": "q013",
+    "question": "What options strategy does JEPI use?",
+    "ticker": "JEPI",
+    "route": "unstructured",
+    "expected_keywords": ["option", "JEPI"]
+  },
+  {
+    "id": "q014",
+    "question": "What is VNQ's primary investment focus?",
+    "ticker": "VNQ",
+    "route": "unstructured",
+    "expected_keywords": ["real estate", "VNQ"]
+  },
+  {
+    "id": "q015",
+    "question": "What index does VNQ track?",
+    "ticker": "VNQ",
+    "route": "unstructured",
+    "expected_keywords": ["MSCI", "Real Estate", "VNQ"]
+  },
+  {
+    "id": "q016",
+    "question": "What is VNQ's expense ratio?",
+    "ticker": "VNQ",
+    "route": "unstructured",
+    "expected_keywords": ["0.13", "expense"]
+  },
+  {
+    "id": "q017",
+    "question": "What are the tax considerations for VNQ distributions?",
+    "ticker": "VNQ",
+    "route": "unstructured",
+    "expected_keywords": ["dividend", "tax", "distribution"]
+  },
+  {
+    "id": "q018",
+    "question": "How does AGG manage duration risk?",
+    "ticker": "AGG",
+    "route": "unstructured",
+    "expected_keywords": ["duration", "AGG"]
+  },
+  {
+    "id": "q019",
+    "question": "What are the redemption procedures for QQQ?",
+    "ticker": "QQQ",
+    "route": "unstructured",
+    "expected_keywords": ["redeem", "QQQ"]
+  },
+  {
+    "id": "q020",
+    "question": "What is JEPI's 12b-1 fee?",
+    "ticker": "JEPI",
+    "route": "unstructured",
+    "expected_keywords": ["12b-1", "JEPI"]
+  }
+]

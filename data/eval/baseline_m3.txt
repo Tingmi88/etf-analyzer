@@ -1,0 +1,11 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6834.02it/s]
+
+=== Eval: M3 baseline: naive dense (n=20) ===
+  recall@1: 0.650
+  recall@3: 0.700
+  recall@5: 0.750
+  recall@10: 0.750
+  mrr: 0.685
