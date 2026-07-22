@@ -7,6 +7,8 @@ def search_dense(
     ticker: str,
     top_k: int = 40,
 ) -> list[dict]:
+    if not ticker:
+        raise ValueError("ticker is required — retrieval without ticker filter is prohibited")
     with conn.cursor(cursor_factory=RealDictCursor) as cur:
         cur.execute("""
             SELECT id, text,
