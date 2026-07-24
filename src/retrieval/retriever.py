@@ -3,6 +3,7 @@ from embed.embedder import BGEEmbedder
 from retrieval.dense import search_dense
 from retrieval.bm25 import BM25
 from retrieval.rrf import reciprocal_rank_fusion
+from retrieval.reranker import Reranker
 
 
 class Retriever:
@@ -12,6 +13,7 @@ class Retriever:
         self.rrf_k = rrf_k
         self._embedder = BGEEmbedder()
         self._bm25 = BM25()
+        self._reranker = Reranker()
         self._chunk_map: dict[int, str] = {}
         self._fit_bm25()
 
@@ -38,8 +40,10 @@ class Retriever:
 
         fused = reciprocal_rank_fusion([dense_ids, bm25_ids], k=self.rrf_k)
 
-        return [
+        candidates = [
             {"id": chunk_id, "text": self._chunk_map[chunk_id], "rrf_score": score}
-            for chunk_id, score in fused[:top_k]
+            for chunk_id, score in fused
             if chunk_id in self._chunk_map
         ]
+
+        return self._reranker.rerank(question, candidates, top_k=top_k)

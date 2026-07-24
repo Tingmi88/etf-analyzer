@@ -1,8 +1,24 @@
 import json
+import re
 from db.connection import get_conn
 from eval.metrics import recall_at_k, mrr
 
 GOLDSET_PATH = "data/eval/goldset.json"
+
+
+def _keyword_pattern(keyword: str) -> str:
+    r"""Build a Postgres regex for one goldset keyword.
+
+    Anchored at a word start (\y) rather than matched as a bare substring: an
+    unanchored 'AGG' also matches 'EAGG' and 'AGGREGATE', which silently labelled
+    other funds' chunks as relevant. Deliberately NOT anchored at the end, because
+    keywords are stems -- the corpus contains 'Expenses1' (a footnote marker glued
+    on during PDF extraction), which a full word match would miss.
+
+    Phrase tokens are joined with \s+ since PDF text wraps mid-phrase, so a literal
+    space fails to match 'unit investment\ntrust'.
+    """
+    return r"\y" + r"\s+".join(re.escape(tok) for tok in keyword.split())
 
 
 def _find_relevant_chunks(conn, ticker: str, keywords: list[str]) -> set[int]:
@@ -11,9 +27,9 @@ def _find_relevant_chunks(conn, ticker: str, keywords: list[str]) -> set[int]:
     with conn.cursor() as cur:
         query = (
             "SELECT id FROM chunks WHERE ticker = %s AND "
-            + " AND ".join(["text ILIKE %s"] * len(keywords))
+            + " AND ".join(["text ~* %s"] * len(keywords))
         )
-        cur.execute(query, [ticker] + [f"%{kw}%" for kw in keywords])
+        cur.execute(query, [ticker] + [_keyword_pattern(kw) for kw in keywords])
         return {r[0] for r in cur.fetchall()}
 
 
