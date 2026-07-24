@@ -1,0 +1,14 @@
+[2] q001 cites=[21321, 21321, 21321]: Based on the provided context, VOO's **Total Annual Fund Operating Expenses (exp
+[2] q002 cites=[21322]: VOO tracks the **S&P 500 Index**, described as "a widely recognized benchmark of
+[2] q003 cites=[21347, 21347, 21323, 21365, 21366, 21366]: Based on the provided context, the principal risks of investing in VOO (Vanguard
+[2] q004 cites=[21335, 21335]: Based on the provided context, there is **no minimum dollar amount** you must in
+[0] q005 cites=[21453]: Not found in the provided context. While the chunks mention that QQQ has a "Fund
+[2] q006 cites=[21453]: QQQ seeks to track the investment results of the **Nasdaq-100 Index®** [CHUNK:21
+[2] q007 cites=[21453, 21437, 21453, 21453, 21543, 21543]: Based on the provided context, QQQ's fund structure is as follows:
+
+- **Type**: 
+[2] q008 cites=[21588, 21637, 21637, 21637, 21637, 21588, 21833, 21824]: Based on the provided context, AGG (iShares Core U.S. Aggregate Bond ETF) seeks 
+[2] q009 cites=[21593]: AGG seeks to track the investment results of the **Bloomberg U.S. Aggregate Bond
+[2] q010 cites=[21592, 21782, 21592]: Based on the provided context, AGG's expense ratio can be inferred from the Exam
+
+Score: 9/10
