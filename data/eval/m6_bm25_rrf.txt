@@ -1,0 +1,8 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6555.30it/s]
+
+=== Eval: M6: BM25+RRF hybrid (pre-rerank) (n=20) ===
+  recall@1: 0.650
+  recall@3: 0.750
+  recall@5: 0.800
+  recall@10: 0.800
+  mrr: 0.713
