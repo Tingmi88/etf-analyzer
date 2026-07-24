@@ -20,8 +20,12 @@ def generate_answer(question: str, ticker: str, chunks: list[dict]) -> dict:
     )
     user_msg = f"Context:\n{context}\n\nQuestion: {question}"
     msg = _CLIENT.messages.create(
-        model="claude-sonnet-4-6",
+        model="claude-sonnet-5",
         max_tokens=512,
+        # Grounded citation extraction — no reasoning needed. Sonnet 5 runs
+        # adaptive thinking by default; disable it so thinking tokens don't
+        # crowd out the answer within the 512-token budget.
+        thinking={"type": "disabled"},
         system=_SYSTEM,
         messages=[{"role": "user", "content": user_msg}],
     )
