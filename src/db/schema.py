@@ -52,9 +52,10 @@ CREATE TABLE IF NOT EXISTS chunks (
     section     TEXT,
     page_start  INTEGER,
     page_end    INTEGER,
-    text        TEXT NOT NULL,
-    embedding   vector(768),
-    bm25_tokens TSVECTOR
+    text            TEXT NOT NULL,
+    contextual_text TEXT,
+    embedding       vector(768),
+    bm25_tokens     TSVECTOR
 );
 
 CREATE INDEX IF NOT EXISTS chunks_ticker_idx ON chunks (ticker);
