@@ -216,3 +216,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ETF RAG project — raw source corpus and local planning docs (not tracked)
+data/raw/
+docs/

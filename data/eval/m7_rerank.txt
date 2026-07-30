@@ -1,0 +1,28 @@
+
+=== Eval: M6 (repaired goldset): RRF top-10 (n=20) ===
+  recall@1: 0.750
+  recall@3: 0.950
+  recall@5: 1.000
+  recall@10: 1.000
+  mrr: 0.838
+
+=== Eval: M6 (repaired goldset): RRF top-6 [same cutoff as M7] (n=20) ===
+  recall@1: 0.750
+  recall@3: 0.950
+  recall@5: 1.000
+  recall@10: 1.000
+  mrr: 0.838
+
+=== Eval: M7 (repaired goldset): RRF + rerank top-6 (n=20) ===
+  recall@1: 0.650
+  recall@3: 0.750
+  recall@5: 0.850
+  recall@10: 0.850
+  mrr: 0.714
+
+=== reranker effect, holding cutoff at 6 ===
+  recall@1   RRF 0.750 -> rerank 0.650   (-0.100)
+  recall@3   RRF 0.950 -> rerank 0.750   (-0.200)
+  recall@5   RRF 1.000 -> rerank 0.850   (-0.150)
+  recall@10  RRF 1.000 -> rerank 0.850   (-0.150)
+  mrr        RRF 0.838 -> rerank 0.714   (-0.123)

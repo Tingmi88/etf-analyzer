@@ -1,0 +1,12 @@
+[2] q001 cites=[21321]: The Total Annual Fund Operating Expenses for VOO is **0.03%**, consist
+[2] q002 cites=[21322, 21322, 21320, 21341]: VOO seeks to track the performance of the S&P 500 Index [CHUNK:21322],
+[2] q003 cites=[21347, 21323, 21347, 21323, 21323]: Based on the provided context, the principal risks of investing in VOO
+[2] q004 cites=[21335, 21335]: Unless imposed by your brokerage firm, there is no minimum dollar amou
+[0] q005 cites=[]: Not found in the provided context.
+[2] q006 cites=[21453]: QQQ (Invesco QQQ Trust, Series 1) seeks to track the investment result
+[2] q007 cites=[21437, 21453, 21453, 21453, 21543, 21543]: QQQ operates as the Invesco QQQ Trust, Series 1 [CHUNK:21437]. It is s
+[0] q008 cites=[]: Not found in the provided context.
+[2] q009 cites=[21592, 21593]: AGG seeks to track the investment results of the Bloomberg U.S. Aggreg
+[0] q010 cites=[]: Not found in the provided context.
+
+Score: 7/10  (generator=claude-sonnet-5, thinking disabled)

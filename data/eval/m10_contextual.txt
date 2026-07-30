@@ -1,0 +1,53 @@
+
+=== Eval: M6 (repaired goldset): RRF top-10 (n=20) ===
+  recall@1: 0.600
+  recall@3: 0.850
+  recall@5: 0.950
+  recall@10: 0.950
+  mrr: 0.725
+
+=== Eval: M6 (repaired goldset): RRF top-6 [same cutoff as M7] (n=20) ===
+  recall@1: 0.600
+  recall@3: 0.850
+  recall@5: 0.950
+  recall@10: 0.950
+  mrr: 0.725
+
+=== Eval: M7 (repaired goldset): RRF + rerank top-6 (n=20) ===
+  recall@1: 0.500
+  recall@3: 0.650
+  recall@5: 0.800
+  recall@10: 0.800
+  mrr: 0.599
+
+=== reranker effect, holding cutoff at 6 ===
+  recall@1   RRF 0.600 -> rerank 0.500   (-0.100)
+  recall@3   RRF 0.850 -> rerank 0.650   (-0.200)
+  recall@5   RRF 0.950 -> rerank 0.800   (-0.150)
+  recall@10  RRF 0.950 -> rerank 0.800   (-0.150)
+  mrr        RRF 0.725 -> rerank 0.599   (-0.126)
+
+=== M10 delta: contextual vs raw-text embeddings (RRF, same passage chunks) ===
+Single variable: only the dense `embedding` column changed (chunk text with a
+Haiku-generated context sentence prepended). BM25 reads raw `text` (unchanged);
+goldset relevance is keyword-matched on raw `text` (denominator unchanged).
+
+  metric      RRF raw -> RRF contextual   delta
+  recall@1    0.550   -> 0.600            +0.050
+  recall@3    0.750   -> 0.850            +0.100
+  recall@5    0.900   -> 0.950            +0.050
+  recall@10   0.900   -> 0.950            +0.050
+  mrr         0.679   -> 0.725            +0.046
+
+Verdict:
+- Contextual retrieval (Anthropic's technique) helps here: consistent gains
+  across every metric, biggest at recall@3 (+0.10, the band feeding top-6 gen).
+- Mechanism: a prose context sentence prepended to tabular/terse chunks gives
+  the BGE bi-encoder something to match numeric queries against (e.g. the AGG
+  fee table now embeds near "AGG expense ratio").
+- The reranker STILL regresses (RRF 0.725 -> rerank 0.599); contextual embeddings
+  improve dense/RRF, not the cross-encoder's aversion to tables. Consistent w/ M7.
+- Cost: 865 one-time Haiku calls (~cheap) for this corpus. Gain is modest but
+  real; worth it at this scale, re-index cost scales with corpus + update rate.
+- NOT compared against m7_rerank.txt (page-level chunks, different regime) --
+  only the same-regime passage baseline is apples-to-apples.
